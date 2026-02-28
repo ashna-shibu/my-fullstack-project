@@ -1,0 +1,15 @@
+# Python virtual environment
+venv/
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node modules (frontend)
+node_modules/
+dist/
+build/
+
+# Mac files
+.DS_Store

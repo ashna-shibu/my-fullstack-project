@@ -1,0 +1,1036 @@
+/* =====================================================
+   MODERN SAAS DASHBOARD UI - BLUISH GREEN THEME
+   Glass + Neon + Clean Enterprise Look
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #2dd4bf;
+  --primary-hover: #14b8a6;
+  --primary-soft: #5eead4;
+  --accent: #38bdf8;
+  --accent-deep: #0ea5e9;
+
+  --bg-main: #0b1a2a;
+  --bg-panel: rgba(20, 40, 50, 0.4);
+  --bg-hover: rgba(45, 212, 191, 0.12);
+  --bg-gradient-start: #0d2b34;
+  --bg-gradient-end: #0a1f2c;
+
+  --border-soft: rgba(45, 212, 191, 0.2);
+  --border-strong: rgba(45, 212, 191, 0.4);
+
+  --text-main: #f0fdfa;
+  --text-muted: #8dd8cf;
+  --text-dim: #6b9ca3;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+
+  --transition: 0.25s ease;
+  --shadow-lg: 0 20px 35px -8px rgba(0, 40, 40, 0.6);
+  --shadow-inset: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(45, 212, 191, 0.25), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.2), transparent 45%),
+    linear-gradient(135deg, #0b1f2a 0%, #0d2f3a 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* =====================================================
+   SIDEBAR - MODERN CLASSIC NAVIGATION
+   ===================================================== */
+.side-nav {
+  width: 280px;
+  height: 100vh;
+  position: fixed;
+  padding: 28px 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 28, 35, 0.95),
+    rgba(3, 20, 28, 0.98)
+  );
+  border-right: 1px solid var(--border-soft);
+  backdrop-filter: blur(18px);
+  box-shadow: 10px 0 40px rgba(0, 30, 30, 0.8);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-nav-header {
+  margin-bottom: 32px;
+  padding: 0 12px;
+}
+
+.side-nav-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #fff, #8dd8cf, #5eead4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 10px rgba(45, 212, 191, 0.3);
+  position: relative;
+  display: inline-block;
+}
+
+.side-nav-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  border-radius: 4px;
+}
+
+/* ===== NAVIGATION MENU ===== */
+.nav-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  margin: 2px 0;
+  border-radius: var(--radius-md);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.nav-item i {
+  font-style: normal;
+  font-size: 1.2rem;
+  min-width: 24px;
+  text-align: center;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.nav-item span {
+  flex: 1;
+  letter-spacing: 0.2px;
+}
+
+.nav-item::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0%;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  border-radius: 0 4px 4px 0;
+  transition: height 0.2s ease;
+  box-shadow: 0 0 15px var(--primary);
+}
+
+.nav-item:hover {
+  background: rgba(45, 212, 191, 0.08);
+  color: #fff;
+  border-color: rgba(45, 212, 191, 0.15);
+  transform: translateX(4px);
+}
+
+.nav-item:hover::before {
+  height: 60%;
+}
+
+.nav-item.active {
+  background: linear-gradient(
+    90deg,
+    rgba(45, 212, 191, 0.2),
+    rgba(56, 189, 248, 0.1)
+  );
+  color: #fff;
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  box-shadow: 
+    inset 0 0 0 1px rgba(45, 212, 191, 0.2),
+    0 8px 20px rgba(20, 184, 166, 0.15);
+}
+
+.nav-item.active::before {
+  height: 70%;
+  background: linear-gradient(180deg, #5eead4, #38bdf8);
+  box-shadow: 0 0 20px var(--primary);
+}
+
+.nav-item.active span {
+  font-weight: 600;
+  background: linear-gradient(135deg, #fff, #e0f2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Knowledge Base & FAQ specific */
+.nav-item.kb, .nav-item.faqs {
+  position: relative;
+}
+
+.nav-item.kb::after, .nav-item.faqs::after {
+  content: "●";
+  position: absolute;
+  right: 16px;
+  font-size: 8px;
+  color: var(--primary);
+  opacity: 0.7;
+  text-shadow: 0 0 8px var(--primary);
+}
+
+/* Logout item */
+.logout-item {
+  margin-top: auto;
+  border-top: 1px solid rgba(45, 212, 191, 0.15);
+  padding-top: 16px;
+}
+
+.logout-item .nav-item {
+  color: var(--text-dim);
+}
+
+.logout-item .nav-item:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.logout-item .nav-item:hover span {
+  color: #f87171;
+}
+
+/* =====================================================
+   MAIN CONTENT
+   ===================================================== */
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  padding: 28px 32px;
+  max-width: calc(100% - 280px);
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  background: rgba(15, 45, 52, 0.5);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius-lg);
+  padding: 18px 28px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-lg);
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(94, 234, 212, 0.2);
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  font-size: 0.95rem;
+}
+
+.top-bar span {
+  color: var(--text-muted);
+}
+
+/* =====================================================
+   STATS CARDS - 6 CARD LAYOUT
+   ===================================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 55, 60, 0.5),
+    rgba(10, 40, 45, 0.6)
+  );
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,0.3);
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left,
+    rgba(45, 212, 191, 0.25),
+    transparent 70%);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 24px -8px rgba(45, 212, 191, 0.2);
+}
+
+.stat-card:hover::after {
+  opacity: 1;
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+.stat-card h3 {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(45, 212, 191, 0.3);
+  line-height: 1.2;
+}
+
+/* =====================================================
+   ANALYTICS SECTION
+   ===================================================== */
+.analytics-section {
+  margin-top: 32px;
+}
+
+.analytics-card {
+  background: rgba(15, 45, 52, 0.4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.analytics-card::before {
+  content: "📊";
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  font-size: 2.5rem;
+  opacity: 0.2;
+  filter: drop-shadow(0 0 10px var(--primary));
+}
+
+.analytics-card h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+.analytics-card p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+/* =====================================================
+   FORMS
+   ===================================================== */
+.create-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 18px;
+  background: rgba(15, 45, 52, 0.5);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 36px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.form-field input {
+  width: 100%;
+  background: rgba(0, 20, 25, 0.6);
+  border: 1px solid var(--border-soft);
+  color: #fff;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+}
+
+.create-btn {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 0 28px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(45, 212, 191, 0.4);
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+}
+
+.create-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 35px rgba(45, 212, 191, 0.5);
+  background: linear-gradient(135deg, #5eead4, #38bdf8);
+}
+
+/* =====================================================
+   TABLES
+   ===================================================== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+th {
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 8px 22px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+td {
+  background: rgba(15, 45, 52, 0.4);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 16px 22px;
+  backdrop-filter: blur(4px);
+}
+
+td:first-child {
+  border-left: 1px solid var(--border-soft);
+  border-radius: 14px 0 0 14px;
+}
+
+td:last-child {
+  border-right: 1px solid var(--border-soft);
+  border-radius: 0 14px 14px 0;
+}
+
+tr:hover td {
+  background: rgba(45, 212, 191, 0.08);
+}
+
+/* =====================================================
+   STATUS & ACTIONS
+   ===================================================== */
+.status-active {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(45, 212, 191, 0.15);
+  color: #5eead4;
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  display: inline-block;
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: #fff;
+  transition: var(--transition);
+  font-weight: 500;
+  margin: 0 4px;
+}
+
+.action-btn.edit {
+  background: linear-gradient(135deg, #2dd4bf, #38bdf8);
+  box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);
+}
+
+.action-btn.edit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(45, 212, 191, 0.4);
+}
+
+.action-btn.delete {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.action-btn.delete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(239, 68, 68, 0.3);
+}
+
+.action-btn.make-agent {
+  background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+  box-shadow: 0 4px 12px rgba(45, 212, 191, 0.2);
+  margin-left: 8px;
+}
+
+.action-btn.make-agent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(45, 212, 191, 0.3);
+}
+
+/* Role badges */
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(45, 212, 191, 0.1);
+  color: #8dd8cf;
+  border: 1px solid rgba(45, 212, 191, 0.2);
+}
+
+.role-badge.admin {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(56, 189, 248, 0.2));
+  color: #b0f0e8;
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+
+
+/* =====================================================
+   MODERN ACTION BUTTONS (USER + AGENT MANAGEMENT)
+   ===================================================== */
+
+.btn-create,
+.primary-btn {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 6px 18px rgba(45, 212, 191, 0.25);
+}
+
+.btn-create:hover,
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(45, 212, 191, 0.35);
+}
+
+
+/* EDIT BUTTON */
+.btn-edit {
+  background: linear-gradient(135deg, #2dd4bf, #38bdf8);
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: var(--transition);
+}
+
+.btn-edit:hover {
+  transform: translateY(-1px);
+}
+
+
+/* DELETE BUTTON */
+.btn-delete,
+.danger-btn {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: var(--transition);
+}
+
+.btn-delete:hover,
+.danger-btn:hover {
+  transform: translateY(-1px);
+}
+
+
+/* MAKE AGENT BUTTON */
+.btn-agent {
+  background: linear-gradient(135deg, #14b8a6, #2dd4bf);
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: var(--transition);
+}
+
+.btn-agent:hover {
+  transform: translateY(-1px);
+}
+
+
+/* CANCEL BUTTON */
+.btn-cancel {
+  background: rgba(15, 45, 52, 0.6);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: rgba(45, 212, 191, 0.08);
+}
+
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 35, 40, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2dd4bf, #38bdf8);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5eead4, #7dd3fc);
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .side-nav {
+    width: 80px;
+    padding: 24px 8px;
+  }
+
+  .side-nav-header h2 {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .side-nav-header h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+  }
+
+  .nav-item {
+    padding: 12px 0;
+    justify-content: center;
+  }
+
+  .nav-item span,
+  .nav-item.kb::after,
+  .nav-item.faqs::after {
+    display: none;
+  }
+
+  .nav-item i {
+    font-size: 1.4rem;
+    min-width: auto;
+  }
+
+  .main-content {
+    margin-left: 80px;
+    max-width: calc(100% - 80px);
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =====================================================
+   ADDITIONAL BLUISH GREEN ACCENTS
+   ===================================================== */
+.glow-text {
+  color: #8dd8cf;
+  text-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
+}
+
+.border-glow {
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  box-shadow: 0 0 20px rgba(45, 212, 191, 0.15);
+}
+
+
+/* =====================================================
+   FAQ MANAGER ALIGNMENT FIX
+   (works with existing JSX — no code changes needed)
+   ===================================================== */
+
+.admin-page h1 {
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.admin-card {
+  background: rgba(15, 45, 52, 0.45);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.admin-card h3 {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* FAQ FORM ALIGNMENT */
+.admin-form {
+  display: grid;
+  grid-template-columns: 2fr 3fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-input,
+.admin-textarea {
+  width: 100%;
+  background: rgba(0, 20, 25, 0.6);
+  border: 1px solid var(--border-soft);
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.admin-textarea {
+  resize: none;
+  height: 42px;
+}
+
+.admin-input:focus,
+.admin-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
+}
+
+/* ADD FAQ BUTTON */
+.admin-button {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-button:hover {
+  transform: translateY(-1px);
+}
+
+/* FAQ TABLE */
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.admin-table td {
+  background: rgba(15, 45, 52, 0.35);
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.admin-table td:first-child {
+  border-left: 1px solid var(--border-soft);
+  border-radius: 12px 0 0 12px;
+  font-weight: 500;
+}
+
+.admin-table td:last-child {
+  border-right: 1px solid var(--border-soft);
+  border-radius: 0 12px 12px 0;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.delete-btn:hover {
+  transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   KNOWLEDGE BASE MANAGER — CLASSY STYLE
+   (matches FAQ + dashboard theme)
+   ===================================================== */
+
+.page h1 {
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+/* CARD */
+.card {
+  background: rgba(15, 45, 52, 0.45);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card h3 {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* UPLOAD FORM */
+.form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.form input[type="file"] {
+  background: rgba(0, 20, 25, 0.6);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+}
+
+/* UPLOAD BUTTON */
+.button {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+/* TABLE */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.table th {
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 8px 16px;
+  text-transform: uppercase;
+}
+
+.table td {
+  background: rgba(15, 45, 52, 0.35);
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.table td:first-child {
+  border-left: 1px solid var(--border-soft);
+  border-radius: 12px 0 0 12px;
+  font-weight: 500;
+}
+
+.table td:last-child {
+  border-right: 1px solid var(--border-soft);
+  border-radius: 0 12px 12px 0;
+}
+
+/* DELETE BUTTON */
+.deleteBtn {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.deleteBtn:hover {
+  transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   ADMIN TOP NAVBAR (HORIZONTAL)
+   ===================================================== */
+
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* TOP BAR */
+.admin-sidebar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(8, 28, 35, 0.98),
+    rgba(3, 20, 28, 1)
+  );
+
+  border-bottom: 1px solid var(--border-soft);
+  box-shadow: 0 6px 20px rgba(0, 30, 30, 0.5);
+}
+
+/* LOGO */
+.admin-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+/* NAV ITEMS IN ROW */
+.admin-nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* NAV BUTTONS */
+.admin-nav button {
+  background: rgba(15, 45, 52, 0.5);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.admin-nav button:hover {
+  background: rgba(45, 212, 191, 0.12);
+  border-color: var(--border-strong);
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  padding: 6px 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 10px;
+  color: #f87171;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+/* CONTENT */
+.admin-content {
+  flex: 1;
+  padding: 32px;
+}
+
+

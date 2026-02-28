@@ -1,0 +1,164 @@
+/* =====================================================
+   CUSTOMER DASHBOARD — MATCHES ADMIN THEME
+   ===================================================== */
+
+.customer-page {
+  display: flex;
+  height: 100vh;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(45, 212, 191, 0.25), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.2), transparent 45%),
+    linear-gradient(135deg, #0b1f2a 0%, #0d2f3a 100%);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+}
+
+/* =====================================================
+   LEFT PANEL
+   ===================================================== */
+
+.customer-left {
+  width: 30%;
+  padding: 24px;
+  background: rgba(8, 28, 35, 0.95);
+  border-right: 1px solid var(--border-soft);
+  backdrop-filter: blur(18px);
+  overflow-y: auto;
+}
+
+.customer-section {
+  background: rgba(15, 45, 52, 0.45);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.customer-section h4 {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+/* Logout */
+.customer-logout {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+
+.customer-logout:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+/* Ticket list */
+.ticket-list {
+  list-style: none;
+  padding: 0;
+}
+
+.ticket-item {
+  background: rgba(15, 45, 52, 0.45);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.ticket-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.ticket-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* =====================================================
+   RIGHT PANEL
+   ===================================================== */
+
+.customer-right {
+  width: 70%;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* FORM */
+.ticket-form {
+  background: rgba(15, 45, 52, 0.45);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.ticket-input,
+.ticket-textarea {
+  width: 100%;
+  background: rgba(0, 20, 25, 0.6);
+  border: 1px solid var(--border-soft);
+  color: #fff;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+}
+
+.ticket-input:focus,
+.ticket-textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
+}
+
+.ticket-button {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ticket-button:hover {
+  transform: translateY(-1px);
+}
+
+/* =====================================================
+   CHAT VIEW
+   ===================================================== */
+
+.chat-box {
+  background: rgba(15, 45, 52, 0.45);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 14px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.chat-box div {
+  margin-bottom: 8px;
+}
+
+.back-btn {
+  margin-bottom: 14px;
+  background: rgba(15, 45, 52, 0.45);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: var(--bg-hover);
+}

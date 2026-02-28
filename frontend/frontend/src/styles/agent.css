@@ -1,0 +1,233 @@
+/* =====================================================
+   AGENT DASHBOARD — MATCHES ADMIN THEME
+   ===================================================== */
+
+.agent-page {
+  display: flex;
+  height: 100vh;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(45, 212, 191, 0.25), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.2), transparent 45%),
+    linear-gradient(135deg, #0b1f2a 0%, #0d2f3a 100%);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+}
+
+/* =====================================================
+   LEFT QUEUE PANEL
+   ===================================================== */
+
+.agent-left {
+  width: 420px;
+  padding: 24px;
+  border-right: 1px solid var(--border-soft);
+  background: rgba(8, 28, 35, 0.95);
+  backdrop-filter: blur(18px);
+  overflow-y: auto;
+}
+
+.agent-left h3 {
+  margin-bottom: 6px;
+}
+
+.queue-count {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+/* Ticket cards */
+.ticket-card {
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 45, 52, 0.45);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.ticket-meta {
+  font-size: 12px;
+  display: flex;
+  gap: 10px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* =====================================================
+   RIGHT PANEL
+   ===================================================== */
+
+.agent-right {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* HEADER */
+.agent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 10px;
+  color: #f87171;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+/* =====================================================
+   STATS
+   ===================================================== */
+
+.agent-stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-box {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 45, 52, 0.45);
+  border: 1px solid var(--border-soft);
+  width: 120px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.stat-box b {
+  font-size: 1.4rem;
+}
+
+/* Placeholder */
+.placeholder-card {
+  margin-top: 30px;
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-soft);
+  background: rgba(15, 45, 52, 0.3);
+  color: var(--text-dim);
+}
+
+/* =====================================================
+   SUMMARY
+   ===================================================== */
+
+.summary-card {
+  background: rgba(15, 45, 52, 0.45);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  border: 1px solid var(--border-soft);
+}
+
+/* =====================================================
+   CHAT
+   ===================================================== */
+
+.chat-box {
+  background: rgba(15, 45, 52, 0.45);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border-soft);
+}
+
+.chat-msg {
+  margin-bottom: 10px;
+}
+
+/* =====================================================
+   REPLY AREA
+   ===================================================== */
+
+.reply-textarea {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: rgba(0, 20, 25, 0.6);
+  color: #fff;
+  resize: none;
+}
+
+.reply-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
+  outline: none;
+}
+
+.send-btn {
+  margin-top: 12px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ticket-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.section-divider {
+  border-bottom: 1px solid var(--border-soft);
+  margin: 8px 0 12px 0;
+}
+
+.reply-area {
+  margin-top: 10px;
+}
+
+.back-btn {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 45, 52, 0.45);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.back-btn:hover {
+  background: rgba(45, 212, 191, 0.15);
+  border-color: var(--primary);
+  transform: translateX(-2px);
+}
+.summary-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;   /* show only 2 lines */
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+}
